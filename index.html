@@ -137,7 +137,7 @@
       color: #F5F0EB;
     }
 
-    /* Mobile Responsive */
+    /* Mobile Responsive Promo Banner */
     @media (max-width: 768px) {
       .top-promo-banner {
         padding: 0.5rem 1rem;
@@ -194,6 +194,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.06);
       flex-wrap: wrap;
       gap: 1rem;
+      position: relative;
     }
     
     .logo {
@@ -284,7 +285,106 @@
       padding: 0 4px;
     }
 
-    /* Secret Owner Panel */
+    /* ===== MOBILE HAMBURGER MENU ===== */
+    .hamburger-menu {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
+      background: none;
+      border: none;
+    }
+    
+    .hamburger-menu span {
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: #F5F0EB;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    
+    .hamburger-menu.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger-menu.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Navigation Overlay */
+    .mobile-nav-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(12, 12, 12, 0.98);
+      z-index: 1000;
+      padding: 5rem 2rem 2rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.5rem;
+    }
+    
+    .mobile-nav-overlay.open {
+      display: flex;
+    }
+    
+    .mobile-nav-overlay a {
+      color: #F5F0EB;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-decoration: none;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+    }
+    
+    .mobile-nav-overlay a:hover,
+    .mobile-nav-overlay a:active {
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+    }
+    
+    .mobile-nav-overlay a.active-page {
+      color: #fff;
+      border-bottom-color: #F5F0EB;
+    }
+    
+    .mobile-nav-overlay .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.8rem;
+      color: #555;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: 0.3s;
+    }
+    
+    .mobile-nav-overlay .mobile-close:hover {
+      color: #F5F0EB;
+      transform: rotate(90deg);
+    }
+
+    /* ============================================================
+       SECRET OWNER PANEL
+       ============================================================ */
     .secret-owner-panel {
       position: fixed;
       top: 50%;
@@ -1039,6 +1139,7 @@
       border-radius: 24px;
       border: 1px solid rgba(255,255,255,0.05);
       overflow: hidden;
+      position: relative;
     }
     
     .modal-media {
@@ -1068,6 +1169,8 @@
       justify-content: center;
       cursor: pointer;
       border: 1px solid rgba(255,255,255,0.1);
+      color: #F5F0EB;
+      z-index: 10;
     }
     
     .modal-close:hover {
@@ -1076,7 +1179,7 @@
     }
 
     /* ============================================================
-       ADMIN PANEL - MOBILE PREFERRED UPLOAD
+       ADMIN PANEL - UPDATED UPLOAD SECTION
        ============================================================ */
     .admin-panel {
       background: rgba(255,255,255,0.03);
@@ -1159,37 +1262,57 @@
       display: block;
     }
 
-    /* ===== MOBILE-FIRST FILE UPLOAD ===== */
-    .file-upload-wrapper {
-      position: relative;
+    /* ===== NEW MODERN UPLOAD SECTION ===== */
+    .upload-container {
       width: 100%;
-      border: 2px dashed rgba(255,255,255,0.1);
+      margin: 0.5rem 0;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(255,255,255,0.15);
       border-radius: 16px;
-      padding: 2rem 1.5rem;
+      padding: 2.5rem 1.5rem;
       text-align: center;
-      transition: 0.3s;
+      transition: all 0.3s ease;
       cursor: pointer;
       background: rgba(255,255,255,0.02);
-      min-height: 160px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
+      position: relative;
     }
-    .file-upload-wrapper:active {
-      transform: scale(0.97);
-    }
-    .file-upload-wrapper:hover {
-      border-color: rgba(255,255,255,0.2);
+
+    .upload-area:hover {
+      border-color: rgba(255,255,255,0.3);
       background: rgba(255,255,255,0.05);
     }
-    .file-upload-wrapper.has-image {
-      padding: 1rem;
-      border-style: solid;
-      border-color: rgba(255,255,255,0.15);
+
+    .upload-area.dragover {
+      border-color: #F5F0EB;
+      background: rgba(245, 240, 235, 0.05);
     }
-    .file-upload-wrapper input[type="file"] {
+
+    .upload-area .upload-icon {
+      font-size: 3rem;
+      color: #555;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .upload-area .upload-title {
+      font-size: 1rem;
+      color: #F5F0EB;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .upload-area .upload-subtitle {
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .upload-area .upload-subtitle i {
+      margin: 0 4px;
+    }
+
+    .upload-area input[type="file"] {
       position: absolute;
       inset: 0;
       opacity: 0;
@@ -1197,63 +1320,41 @@
       width: 100%;
       height: 100%;
       z-index: 2;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .file-upload-wrapper .upload-icon {
-      font-size: 2.5rem;
-      color: #555;
-      margin-bottom: 0.5rem;
-      pointer-events: none;
-    }
-    .file-upload-wrapper .upload-text {
-      font-size: 0.85rem;
-      color: #666;
-      pointer-events: none;
-    }
-    .file-upload-wrapper .upload-text strong {
-      color: #F5F0EB;
-      font-weight: 600;
-    }
-    .file-upload-wrapper .upload-subtext {
-      font-size: 0.6rem;
-      color: #444;
-      margin-top: 0.3rem;
-      pointer-events: none;
-    }
-    .file-upload-wrapper .upload-subtext i {
-      margin-right: 4px;
     }
 
-    /* File Preview - Mobile Optimized */
-    .file-preview {
-      margin-top: 0.8rem;
+    /* Upload Preview */
+    .upload-preview {
       display: none;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.6rem 0.8rem;
+      gap: 1rem;
+      padding: 0.8rem 1rem;
       background: rgba(255,255,255,0.05);
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 1rem;
       width: 100%;
-      position: relative;
     }
-    .file-preview.show { 
-      display: flex; 
+
+    .upload-preview.show {
+      display: flex;
     }
-    .file-preview img {
-      width: 56px;
-      height: 56px;
+
+    .upload-preview img {
+      width: 64px;
+      height: 64px;
       object-fit: cover;
       border-radius: 10px;
       flex-shrink: 0;
       background: #141414;
     }
-    .file-preview .file-info {
+
+    .upload-preview .preview-info {
       flex: 1;
       min-width: 0;
     }
-    .file-preview .file-name {
-      font-size: 0.75rem;
+
+    .upload-preview .preview-name {
+      font-size: 0.8rem;
       color: #F5F0EB;
       word-break: break-all;
       line-height: 1.3;
@@ -1262,54 +1363,71 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .file-preview .file-size {
+
+    .upload-preview .preview-size {
       font-size: 0.6rem;
       color: #555;
       display: block;
       margin-top: 0.1rem;
     }
-    .file-preview .remove-file {
+
+    .upload-preview .preview-remove {
       background: none;
       border: none;
       color: #555;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       padding: 8px;
       transition: 0.3s;
       flex-shrink: 0;
-      -webkit-tap-highlight-color: transparent;
     }
-    .file-preview .remove-file:hover,
-    .file-preview .remove-file:active {
+
+    .upload-preview .preview-remove:hover {
       color: #f44336;
     }
 
-    /* Mobile Upload Button */
-    .mobile-upload-btn {
-      display: none;
-      width: 100%;
-      padding: 0.8rem;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      color: #F5F0EB;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-      font-family: 'Outfit', sans-serif;
-      margin-top: 0.5rem;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mobile-upload-btn:active {
-      transform: scale(0.97);
-      background: rgba(255,255,255,0.1);
-    }
-    .mobile-upload-btn i {
-      margin-right: 8px;
+    .upload-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
     }
 
-    /* Admin Locked */
+    .upload-actions .upload-btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: #F5F0EB;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .upload-actions .upload-btn:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .upload-actions .upload-btn-primary {
+      background: #F5F0EB;
+      color: #0C0C0C;
+      border-color: #F5F0EB;
+    }
+
+    .upload-actions .upload-btn-primary:hover {
+      background: #ddd;
+      border-color: #ddd;
+    }
+
+    /* ============================================================
+       ADMIN LOCKED & OTHER STYLES
+       ============================================================ */
     .admin-locked {
       text-align: center;
       padding: 3rem;
@@ -1432,69 +1550,84 @@
       .hero-content h1 { font-size: 3rem; }
       .featured-banner { grid-template-columns: 1fr; }
       .app-wrapper { padding: 0 1rem; }
-      .nav-links { gap: 1.5rem; }
       .admin-form { grid-template-columns: 1fr; }
       .admin-form .full { grid-column: 1; }
       .cart-item { flex-wrap: wrap; gap: 0.8rem; }
       .cart-item-img { width: 60px; height: 60px; }
 
-      /* Mobile Upload - Larger touch targets */
-      .file-upload-wrapper {
-        padding: 1.5rem 1rem;
-        min-height: 140px;
-        border-radius: 14px;
+      .hamburger-menu {
+        display: flex !important;
       }
-      .file-upload-wrapper .upload-icon {
+      
+      .nav-links {
+        display: none !important;
+      }
+
+      .upload-area {
+        padding: 1.8rem 1rem;
+      }
+      
+      .upload-area .upload-icon {
         font-size: 2.2rem;
       }
-      .file-upload-wrapper .upload-text {
-        font-size: 0.8rem;
+      
+      .upload-area .upload-title {
+        font-size: 0.85rem;
       }
-      .file-preview {
-        padding: 0.5rem 0.6rem;
-        gap: 0.6rem;
+      
+      .upload-area .upload-subtitle {
+        font-size: 0.65rem;
       }
-      .file-preview img {
+      
+      .upload-preview img {
         width: 48px;
         height: 48px;
       }
-      .file-preview .file-name {
+      
+      .upload-preview .preview-name {
         font-size: 0.7rem;
       }
-      .mobile-upload-btn {
-        display: block;
+      
+      .upload-actions .upload-btn {
+        font-size: 0.65rem;
+        padding: 0.5rem 1.2rem;
+      }
+      
+      .cart-checkout {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
 
     @media (max-width: 600px) {
       .hero-content h1 { font-size: 2.2rem; }
       .product-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
       .featured-banner { padding: 1.5rem; }
-      .cart-checkout { flex-direction: column; align-items: stretch; }
       .secret-owner-panel { padding: 1.5rem; }
 
-      /* Mobile Upload - Extra small */
-      .file-upload-wrapper {
-        padding: 1.2rem 0.8rem;
-        min-height: 120px;
-        border-radius: 12px;
+      .upload-area {
+        padding: 1.5rem 0.8rem;
       }
-      .file-upload-wrapper .upload-icon {
+      
+      .upload-area .upload-icon {
         font-size: 1.8rem;
       }
-      .file-upload-wrapper .upload-text {
-        font-size: 0.7rem;
+      
+      .upload-area .upload-title {
+        font-size: 0.75rem;
       }
-      .file-upload-wrapper .upload-subtext {
-        font-size: 0.5rem;
+      
+      .upload-area .upload-subtitle {
+        font-size: 0.55rem;
       }
-      .file-preview img {
+      
+      .upload-preview img {
         width: 40px;
         height: 40px;
         border-radius: 8px;
       }
-      .file-preview .file-name {
+      
+      .upload-preview .preview-name {
         font-size: 0.65rem;
       }
     }
@@ -1541,6 +1674,13 @@
       <li><a onclick="showPage('contact')">Contact</a></li>
       <li><a onclick="showPage('admin')">Admin</a></li>
     </ul>
+    
+    <button class="hamburger-menu" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
     <div class="nav-actions">
       <i class="fas fa-shopping-bag" onclick="showPage('home')" style="cursor:pointer;"></i>
       <div class="cart-icon-wrapper" onclick="showPage('cart')">
@@ -1550,13 +1690,23 @@
     </div>
   </div>
 
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <button class="mobile-close" onclick="toggleMobileMenu()">✕</button>
+    <a class="active-page" onclick="showPage('home'); toggleMobileMenu();">Collection</a>
+    <a onclick="showPage('favorites'); toggleMobileMenu();">Favourite</a>
+    <a onclick="showPage('cart'); toggleMobileMenu();">Cart</a>
+    <a onclick="showPage('contact'); toggleMobileMenu();">Contact</a>
+    <a onclick="showPage('admin'); toggleMobileMenu();">Admin</a>
+  </div>
+
   <!-- Home Section -->
   <div id="homeSection" class="section-active">
     <div class="mkii-hero">
       <div class="hero-content">
         <div class="hero-badge">UNIQUE DROPS</div>
         <h1>Modern<br>Essentials<span class="highlight"></span></h1>
-        <p>Oversized Tees   &hearts;   Streetwear Classics   &hearts;   One-d-a-kind pieces  </p>
+        <p>Oversized Tees   &hearts;   Streetwear Classics   &hearts;   One-of-a-kind pieces  </p>
         <div class="hero-buttons">
           <button class="btn-dark" onclick="showPage('home')">Shop Collection</button>
           <button class="btn-outline" onclick="showPage('cart')">View Cart</button>
@@ -1700,6 +1850,24 @@
   });
 
   // ============================================================
+  // 📱 MOBILE HAMBURGER MENU
+  // ============================================================
+  function toggleMobileMenu() {
+    const overlay = document.getElementById('mobileNavOverlay');
+    const hamburger = document.getElementById('hamburgerBtn');
+    overlay.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Close mobile menu when clicking outside
+  document.getElementById('mobileNavOverlay')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+      toggleMobileMenu();
+    }
+  });
+
+  // ============================================================
   // 🔑 OWNER CONTROL PANEL - DOUBLE-CLICK LOGO (PIN: 8035)
   // ============================================================
   function showOwnerPanel() {
@@ -1745,11 +1913,10 @@
   }
 
   // ============================================================
-  // 🔐 ACTIVATION CODE MANAGEMENT (For Owner Panel)
+  // 🔐 ACTIVATION CODE MANAGEMENT
   // ============================================================
   let VALID_CODES = ["BELLIZ2025"];
 
-  // Load saved codes from localStorage
   (function loadCodes() {
     const saved = localStorage.getItem('mkii_activation_codes');
     if (saved) {
@@ -2281,7 +2448,7 @@
   }
 
   // ============================================================
-  // 👤 ADMIN PANEL
+  // 👤 ADMIN PANEL WITH UPDATED UPLOAD
   // ============================================================
   function showAdminPanel() {
     const adminSection = document.getElementById('adminSection');
@@ -2330,26 +2497,40 @@
           <div><label>Size</label><input type="text" id="productSize" placeholder="e.g. S/M/L/XL"></div>
           <div><label>Image URL</label><input type="text" id="productImage" placeholder="https://example.com/image.jpg"></div>
           
-          <!-- ===== MOBILE-FIRST IMAGE UPLOAD ===== -->
+          <!-- ===== NEW MODERN UPLOAD SECTION ===== -->
           <div class="full">
             <label>Upload Image</label>
-            <div class="file-upload-wrapper" id="fileUploadWrapper">
-              <input type="file" id="imageUpload" accept="image/*" capture="environment">
-              <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-              <div class="upload-text">Tap to <strong>upload</strong> or take a photo</div>
-              <div class="upload-subtext"><i class="fas fa-mobile-alt"></i> Supports camera & gallery</div>
-              <div class="file-preview" id="filePreview">
-                <img id="previewImage" src="" alt="Preview">
-                <div class="file-info">
-                  <span class="file-name" id="fileName">image.jpg</span>
-                  <span class="file-size" id="fileSize">0 KB</span>
+            <div class="upload-container">
+              <div class="upload-area" id="uploadArea">
+                <input type="file" id="imageUpload" accept="image/*" capture="environment">
+                <span class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></span>
+                <div class="upload-title">Drop an image here or tap to browse</div>
+                <div class="upload-subtitle">
+                  <i class="fas fa-image"></i> JPG, PNG, WEBP, GIF &bull; 
+                  <i class="fas fa-mobile-alt"></i> Camera supported
                 </div>
-                <button type="button" class="remove-file" onclick="removeSelectedFile()"><i class="fas fa-times-circle"></i></button>
+              </div>
+              
+              <div class="upload-preview" id="uploadPreview">
+                <img id="previewImage" src="" alt="Preview">
+                <div class="preview-info">
+                  <span class="preview-name" id="previewFileName">image.jpg</span>
+                  <span class="preview-size" id="previewFileSize">0 KB</span>
+                </div>
+                <button type="button" class="preview-remove" onclick="removeUploadedImage()">
+                  <i class="fas fa-times-circle"></i>
+                </button>
+              </div>
+              
+              <div class="upload-actions">
+                <button type="button" class="upload-btn" onclick="document.getElementById('imageUpload').click();">
+                  <i class="fas fa-folder-open"></i> Browse Files
+                </button>
+                <button type="button" class="upload-btn upload-btn-primary" onclick="document.getElementById('imageUpload').click();">
+                  <i class="fas fa-camera"></i> Take Photo
+                </button>
               </div>
             </div>
-            <button type="button" class="mobile-upload-btn" onclick="document.getElementById('imageUpload').click();">
-              <i class="fas fa-camera"></i> Choose Image
-            </button>
           </div>
 
           <div class="full" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -2365,17 +2546,8 @@
 
       document.getElementById('productForm')?.addEventListener('submit', handleProductSubmit);
       
-      // Mobile-friendly file input
-      const fileInput = document.getElementById('imageUpload');
-      if (fileInput) {
-        fileInput.addEventListener('change', handleImageUpload);
-        // Trigger click on the wrapper tap
-        document.getElementById('fileUploadWrapper')?.addEventListener('click', function(e) {
-          if (!e.target.closest('.remove-file') && !e.target.closest('.file-preview')) {
-            fileInput.click();
-          }
-        });
-      }
+      // Setup file upload
+      setupFileUpload();
       
       renderAdminList();
     } else {
@@ -2406,6 +2578,82 @@
     }
   }
 
+  // ============================================================
+  // 📷 NEW MODERN FILE UPLOAD HANDLER
+  // ============================================================
+  function setupFileUpload() {
+    const fileInput = document.getElementById('imageUpload');
+    const uploadArea = document.getElementById('uploadArea');
+    const preview = document.getElementById('uploadPreview');
+    const previewImg = document.getElementById('previewImage');
+    const previewName = document.getElementById('previewFileName');
+    const previewSize = document.getElementById('previewFileSize');
+
+    if (!fileInput) return;
+
+    // File input change handler
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('⚠️ Please select an image file', 'error');
+        fileInput.value = '';
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('⚠️ Image too large. Max 10MB.', 'error');
+        fileInput.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const base64 = event.target.result;
+
+        previewImg.src = base64;
+        previewName.textContent = file.name.length > 30 ? file.name.substring(0, 27) + '...' : file.name;
+        previewSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
+        preview.classList.add('show');
+        uploadArea.style.borderColor = 'rgba(255,255,255,0.2)';
+
+        document.getElementById('productImage').value = base64;
+        showToast('📸 Image loaded successfully!', 'success');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Drag and drop support
+    uploadArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      this.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      this.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      this.classList.remove('dragover');
+      
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        fileInput.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  function removeUploadedImage() {
+    document.getElementById('uploadPreview').classList.remove('show');
+    document.getElementById('imageUpload').value = '';
+    document.getElementById('productImage').value = '';
+    document.getElementById('uploadArea').style.borderColor = '';
+  }
+
   function payForAccess() {
     const message = 'Hello! I want to pay GH₵ 500 to activate my admin access for product uploads.';
     window.open(`https://wa.me/233505804171?text=${encodeURIComponent(message)}`, '_blank');
@@ -2427,59 +2675,6 @@
     } else {
       showToast('❌ Invalid activation code! Please contact the owner.', 'error');
     }
-  }
-
-  // ============================================================
-  // 📷 MOBILE-FRIENDLY IMAGE UPLOAD HANDLER
-  // ============================================================
-  function handleImageUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    // Check if it's an image
-    if (!file.type.startsWith('image/')) {
-      showToast('⚠️ Please select an image file', 'error');
-      e.target.value = '';
-      return;
-    }
-
-    // Check file size (max 10MB for mobile)
-    if (file.size > 10 * 1024 * 1024) {
-      showToast('⚠️ Image too large. Max 10MB.', 'error');
-      e.target.value = '';
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = function(event) {
-      const base64 = event.target.result;
-
-      // Show preview
-      const preview = document.getElementById('filePreview');
-      const previewImg = document.getElementById('previewImage');
-      const fileName = document.getElementById('fileName');
-      const fileSize = document.getElementById('fileSize');
-
-      previewImg.src = base64;
-      fileName.textContent = file.name.length > 25 ? file.name.substring(0, 22) + '...' : file.name;
-      fileSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
-      preview.classList.add('show');
-      
-      // Add class to wrapper
-      document.getElementById('fileUploadWrapper').classList.add('has-image');
-
-      // Set the image URL for the product
-      document.getElementById('productImage').value = base64;
-      showToast('📸 Image loaded successfully!', 'success');
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function removeSelectedFile() {
-    document.getElementById('filePreview').classList.remove('show');
-    document.getElementById('imageUpload').value = '';
-    document.getElementById('productImage').value = '';
-    document.getElementById('fileUploadWrapper').classList.remove('has-image');
   }
 
   // ============================================================
@@ -2594,12 +2789,12 @@
     document.getElementById('productImage').value = product.mediaUrl || '';
 
     if (product.mediaUrl && product.mediaUrl.startsWith('data:image')) {
-      const preview = document.getElementById('filePreview');
+      const preview = document.getElementById('uploadPreview');
       const previewImg = document.getElementById('previewImage');
       previewImg.src = product.mediaUrl;
       preview.classList.add('show');
-      document.getElementById('fileUploadWrapper').classList.add('has-image');
-      document.getElementById('fileName').textContent = 'Uploaded image';
+      document.getElementById('uploadArea').style.borderColor = 'rgba(255,255,255,0.2)';
+      document.getElementById('previewFileName').textContent = 'Uploaded image';
     }
 
     document.querySelector('#productForm button[type="submit"]').textContent = '💾 Update Product';
@@ -2613,7 +2808,7 @@
     document.getElementById('productCategory').value = 'Graphic Tee\'s';
     document.getElementById('productSize').value = '';
     document.getElementById('productImage').value = '';
-    removeSelectedFile();
+    removeUploadedImage();
     const submitBtn = document.querySelector('#productForm button[type="submit"]');
     if (submitBtn) submitBtn.textContent = '➕ Add Product';
   }
@@ -2838,6 +3033,15 @@
     const navMap = { home: 0, favorites: 1, cart: 2, contact: 3, admin: 4 };
     const navLinks = document.querySelectorAll('.nav-links a');
     if (navLinks[navMap[pageId]]) navLinks[navMap[pageId]].classList.add('active-page');
+    
+    document.querySelectorAll('.mobile-nav-overlay a').forEach(a => a.classList.remove('active-page'));
+    const mobileNavMap = { home: 0, favorites: 1, cart: 2, contact: 3, admin: 4 };
+    const mobileLinks = document.querySelectorAll('.mobile-nav-overlay a');
+    if (mobileLinks[mobileNavMap[pageId]]) mobileLinks[mobileNavMap[pageId]].classList.add('active-page');
+    
+    if (document.getElementById('mobileNavOverlay').classList.contains('open')) {
+      toggleMobileMenu();
+    }
   }
 
   // ============================================================
@@ -2887,7 +3091,7 @@
   window.editProduct = editProduct;
   window.deleteProduct = deleteProduct;
   window.clearForm = clearForm;
-  window.removeSelectedFile = removeSelectedFile;
+  window.removeUploadedImage = removeUploadedImage;
   window.addToCart = addToCart;
   window.removeFromCart = removeFromCart;
   window.updateCartQty = updateCartQty;
@@ -2901,6 +3105,7 @@
   window.viewActiveCodes = viewActiveCodes;
   window.grantAdminAccessCloud = grantAdminAccessCloud;
   window.revokeAdminAccessCloud = revokeAdminAccessCloud;
+  window.toggleMobileMenu = toggleMobileMenu;
 
   // ============================================================
   // 🚀 INITIALIZE
